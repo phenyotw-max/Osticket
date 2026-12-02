@@ -1,0 +1,28 @@
+cron-job-fetching.txt
+
+ 
+ osTicket Automated Email Fetching (Cron Configuration)
+ 
+ File location on host: /var/spool/cron/crontabs/www-data (edited via crontab -u www-data -e)
+ Purpose: Polls IMAP inbox every 2 minutes to convert incoming emails into tickets.
+ Prerequisite: Enable "Fetch on auto-cron" in Admin Panel -> Emails -> Settings.
+
+ Run local cron.php as the Apache web user (www-data) every 2 minutes
+/2     /usr/bin/php /var/www/html/osticket/api/cron.php >/dev/null 2>&1
+
+ 
+ Alternative: Remote Cron via rcron.php (if scheduler runs on a separate host)
+ 
+ /2     /usr/bin/php /path/to/scripts/rcron.php >/dev/null 2>&1
+ Note: Requires an API key generated in Admin Panel -> Manage -> API Keys
+       with "Can Execute Cron" permission enabled.
+
+ 
+ Verification Commands
+ 
+ Check cron service status:
+   sudo systemctl status cron
+
+ View recent cron execution logs:
+   grep CRON /var/log/syslog | tail -n 10
+

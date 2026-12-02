@@ -1,0 +1,3 @@
+README.MD
+
+I've created this home lab in order to simulate how real world tickets are handled. I did this in order to give myself practical experience in how this would be handled should i be the one getting email in regards to a forgotten password , or privilege denied account. i made this home lab using three vms, an ubuntu server where i installed the osTicket server, an ubuntu and windows vm which i used to simulate real-world scenarios by using scripts that would auto break something within the vm such as for eg, cpu hogging , which i would then get the email ticket for and then proceed to work on solving via cmd or cli depending which vm broke.
